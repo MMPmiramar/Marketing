@@ -14,32 +14,34 @@
     body, html {
       width: 100%;
       height: 100%;
-      overflow: hidden;
       background-color: #ffffff;
       display: flex;
       justify-content: center;
       align-items: center;
-    }
-
-    /* Viewport mask that crops out SanMar's header and side controls */
-    .viewer-crop-container {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
       overflow: hidden;
     }
 
-    /* Oversized iframe shifted to align only the 3D canvas inside the mask */
+    /* Fixed-size window matching just the 3D canvas box */
+    .viewer-crop-container {
+      position: relative;
+      width: 500px;
+      height: 580px;
+      overflow: hidden;
+      background-color: #ffffff;
+      /* Optional: remove border if you want it completely seamless */
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+    }
+
+    /* Locked iframe dimensions so coordinates stay consistent across screens */
     .viewer-crop-container iframe {
       position: absolute;
-      /* Shift upward to hide SanMar's top nav bar & product title */
-      top: -180px; 
-      /* Shift left/right as needed to center the 3D garment canvas */
-      left: 0; 
-      /* Expand width to push the right-hand customization panel off-screen */
-      width: 135%; 
-      /* Compensate height for the negative top offset */
-      height: calc(100% + 260px); 
+      width: 1440px;
+      height: 1100px;
+      /* Shift left to crop out the empty left column (approx 39% of 1440px) */
+      left: -560px;
+      /* Shift up to crop out SanMar's top header */
+      top: -195px;
       border: none;
     }
   </style>
@@ -48,8 +50,9 @@
 
   <div class="viewer-crop-container">
     <iframe 
-      src="https://www.sanmar.com/3ddesigner/2797_White?recipeId=cdb23fce-5c06-412b-a144-ce0dc712a3c9" 
+      src="https://sanmar.com" 
       title="3D Garment Viewer"
+      scrolling="no"
       allowfullscreen>
     </iframe>
   </div>
