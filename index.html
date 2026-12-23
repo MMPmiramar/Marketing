@@ -11,44 +11,49 @@
       padding: 0;
     }
 
-    html, body {
+    body, html {
       width: 100%;
       height: 100%;
       background-color: #ffffff;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       overflow: hidden;
     }
 
-    /* Cropped window that acts as a mask around the 3D viewer */
-    .viewer-crop-box {
+    /* Fixed-size window matching just the 3D canvas box */
+    .viewer-crop-container {
       position: relative;
-      width: 650px;   /* Width of the visible 3D garment window */
-      height: 750px;  /* Height of the visible 3D garment window */
+      width: 500px;
+      height: 580px;
       overflow: hidden;
-      border-radius: 8px;
-      background: #ffffff;
+      background-color: #ffffff;
+      /* Optional: remove border if you want it completely seamless */
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
     }
 
-    /* Full desktop-width iframe shifted to center the 3D canvas */
-    .viewer-crop-box iframe {
+    /* Locked iframe dimensions so coordinates stay consistent across screens */
+    .viewer-crop-container iframe {
       position: absolute;
-      width: 1440px;  /* Forces SanMar to render in full desktop layout */
+      width: 1440px;
       height: 1100px;
-      top: -180px;    /* Pushes SanMar's top nav & breadcrumbs out of view */
-      left: -320px;   /* Shifts horizontally to center the 3D garment & hide right sidebar */
+      /* Shift left to crop out the empty left column (approx 39% of 1440px) */
+      left: -560px;
+      /* Shift up to crop out SanMar's top header */
+      top: -195px;
       border: none;
     }
   </style>
 </head>
 <body>
 
-  <div class="viewer-crop-box">
+  <div class="viewer-crop-container">
     <iframe 
-      src="https://www.sanmar.com/3ddesigner/2797_White?recipeId=cdb23fce-5c06-412b-a144-ce0dc712a3c9" 
-      title="3D Product Viewer"
-      allow="fullscreen">
+      src="https://sanmar.com" 
+      title="3D Garment Viewer"
+      scrolling="no"
+      allowfullscreen>
     </iframe>
   </div>
 
